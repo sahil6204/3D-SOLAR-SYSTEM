@@ -62,7 +62,7 @@ dotv, = ax.plot([], [], [], 'o', color="#FFAA00", markersize=5)
 labelv = ax.text(0, 0, 0, "Venus", color='white', fontsize=9, fontweight='bold')
 
 trailh, = ax.plot([], [], [], '-', color='white', linewidth=1)
-doth, = ax.plot([], [], [], 'o', color="#FF7300", markersize=12)
+doth, = ax.plot([], [], [], 'o-', color="#FF7300", markersize=7)
 labelh = ax.text(0, 0, 0, "Halley's Comet", color='white', fontsize=7, fontweight='bold')
 
 trails, = ax.plot([], [], [], '-', color='white', linewidth=1)
@@ -79,7 +79,7 @@ labelu = ax.text(0, 0, 0, "Uranus", color="#5D00FFFF", fontsize=8, fontweight='b
 
 trailn, = ax.plot([], [], [], '-', color='white', linewidth=1)
 dotn, = ax.plot([], [], [], 'o', color="#6200FF", markersize=12)
-labeln = ax.text(0, 0, 0, "Neptune", color="#00D5FFFF", fontsize=10, fontweight='bold')
+labeln = ax.text(0, 0, 0, "Neptune", color='white', fontsize=10, fontweight='bold')
 
 # for zoom feature
 def on_key(event):
@@ -111,7 +111,7 @@ ax.plot(rp*np.cos(t1),rp*np.sin(t2)*np.sin(t1),rp*np.sin(t2)*np.cos(t1),'*',colo
 
 k=np.pi/9
 for t in np.linspace(0,8*np.pi,5000):
-    w=5
+    w=9
     xsun=0
     ysun=0
     zsun=10*t*w #for sun
@@ -222,10 +222,12 @@ for t in np.linspace(0,8*np.pi,5000):
     zh_list.append(zh)
     doth.set_data([xh],[yh])
     doth.set_3d_properties([zh])
+    trailh.set_data(xh_list,yh_list)
+    trailh.set_3d_properties(zh_list)    
     labelh.set_position((xh + 1, yh + 1))
     labelh.set_3d_properties((zh+1))
 
-    xs=xsun+75*np.sin(0.7*t*w)#for Jupiter
+    xs=xsun+75*np.sin(0.7*t*w)#for Saturn
     r7=75*np.cos(np.pi/6)
     ys=xsun+r7*np.cos(0.7*t*w)
     zs=zsun+r7*np.sin(0.7*t*w)/5
@@ -234,6 +236,8 @@ for t in np.linspace(0,8*np.pi,5000):
     zs_list.append(zs)
     doth.set_data([xs],[ys])
     doth.set_3d_properties([zs])
+    trails.set_data(xs_list,ys_list)
+    trails.set_3d_properties(zs_list)
     labels.set_position((xs + 1, ys + 1))
     labels.set_3d_properties((zs+1))
     saturn_ring.set_data([xs],[ys])
@@ -273,12 +277,13 @@ for t in np.linspace(0,8*np.pi,5000):
     trailn.set_3d_properties(zn_list)
     labeln.set_position((xn + 0.5, yn + 0.5))
     labeln.set_3d_properties((zn+0.5))                                                                
-   
+
+    ax.set_zlim(zsun-100, zsun+100)
 
     if len(x_list)>40:
-     for lk in (x_list,xv_list,xme_list,xma_list,xj_list,xm_list,xs_list,xu_list,xn_list,
-                y_list,yv_list,yme_list,yma_list,yj_list,ym_list,ys_list,yu_list,yn_list,
-                z_list,zv_list,zme_list,zma_list,zj_list,zm_list,zs_list,zu_list,zn_list):
+     for lk in (x_list,xv_list,xme_list,xma_list,xj_list,xm_list,xs_list,xu_list,xn_list,xh_list,
+                y_list,yv_list,yme_list,yma_list,yj_list,ym_list,ys_list,yu_list,yn_list,yh_list,
+                z_list,zv_list,zme_list,zma_list,zj_list,zm_list,zs_list,zu_list,zn_list,zh_list,):
        for b in(xsun_list,ysun_list,zsun_list):
          b and lk.pop(0)
     plt.pause(0.001)
